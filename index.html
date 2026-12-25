@@ -91,24 +91,19 @@ h2{font-family:var(--display);font-stretch:108%;font-weight:800;font-size:22px;m
 <div id="avviso" role="status"></div>
 <script>
 // f = nome file senza "tappa62-" e ".mp4"; t = short|lunga; o = orizzontale; d = secondi
-const LEGGERE = new Set(["amici-presepio-lunga","artigianato-lunga","della-corte-lunga","pecoraro-scanio-unesco-menu-lunga","rispoli-lunga","rosati-lunga","storia-caffe-lunga"]);
+const LEGGERE = new Set(["amici-presepio-lunga","artigianato-lunga","della-corte-lunga","rispoli-lunga","rosati-lunga","storia-caffe-lunga"]);
 const GRUPPI = [
  {nome:"Alfonso Pecoraro Scanio", chi:"Promotore di EcoDigital.", video:[
-  {f:"hd-paraguay",t:"short",d:19,titolo:"Paraguay"},
   {f:"hd-lunga-paraguay",t:"lunga",d:25,titolo:"Paraguay, più lunga"},
-  {f:"hd-pizza",t:"short",d:19,titolo:"Pizza"},
   {f:"hd-lunga-pizza",t:"lunga",d:26,titolo:"Pizza, più lunga"},
-  {f:"hd-caffe",t:"short",d:15,titolo:"Caffè"},
   {f:"hd-lunga-caffe",t:"lunga",d:30,titolo:"Caffè, più lunga"},
   {f:"pecoraro-scanio-opera-lirica-short",t:"short",d:21,titolo:"Opera lirica"},
   {f:"pecoraro-scanio-unesco-menu-short",t:"short",d:24,titolo:"UNESCO nel menu"},
-  {f:"pecoraro-scanio-unesco-menu-lunga",t:"lunga",d:55,titolo:"UNESCO nel menu, lunga"},
-  {f:"pecoraro-scanio-due-miliardi-short",t:"short",d:15,titolo:"Due miliardi"},
   {f:"pecoraro-scanio-due-miliardi-lunga",t:"lunga",d:27,titolo:"Due miliardi, lunga"}]},
  {nome:"Massimiliano Rosati", chi:"Titolare del Gran Caffè Gambrinus.", video:[
   {f:"rosati-short",t:"short",d:21,titolo:"Rosati"},
   {f:"rosati-short-2",t:"short",d:21,titolo:"Rosati, seconda"},
-  {f:"rosati-lunga",t:"lunga",o:1,d:128,titolo:"Rosati, lunga"}]},
+  {f:"rosati-lunga",t:"lunga",o:1,d:121,titolo:"Rosati, lunga"}]},
  {nome:"Gennaro Rispoli", chi:"Consigliere comunale di Napoli, presidente dell'Osservatorio UNESCO.", video:[
   {f:"rispoli-short",t:"short",d:19,titolo:"Rispoli"},
   {f:"rispoli-short-2",t:"short",d:26,titolo:"Rispoli, seconda"},
@@ -133,7 +128,6 @@ const GRUPPI = [
   {f:"artigianato-short",t:"short",d:21,titolo:"Artigianato"},
   {f:"artigianato-lunga",t:"lunga",d:72,titolo:"Artigianato, lunga"}]},
  {nome:"«Nessuno ci credeva»", chi:"", video:[
-  {f:"nessuno-ci-credeva-short",t:"short",d:16,titolo:"Nessuno ci credeva"},
   {f:"nessuno-ci-credeva-lunga",t:"lunga",d:20,titolo:"Nessuno ci credeva, lunga"}]}
 ];
 const CHIAVE="tappa62-scelta";
