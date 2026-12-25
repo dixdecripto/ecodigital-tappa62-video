@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tappa 62 tutti i video</title>
+<meta name="claude:search" content="Galleria privata dei video montati della tappa 62 di EcoDigital al Gran Caffè Gambrinus. Si guardano tutti in una pagina, divisi per relatore, anche di fila uno dopo l'altro, e si segna quali tenere e quali scartare. Griglia di copertine verticali e orizzontali su fondo chiaro con testata blu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* griglia di copertine per relatore; testata blu fissa coi comandi */
+  --blu:#293B8E; --blu-scuro:#1b2763; --giallo:#F7B807;
+  --carta:#f3f4f9; --bianco:#fff; --inchiostro:#161b33; --tenue:#5d6485; --riga:#d9dcea;
+  --si:#1c8a4b; --no:#c0392b;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --testo:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--carta);color:var(--inchiostro);font-family:var(--testo);font-size:15px;line-height:1.45}
+header{background:var(--blu);color:#fff;padding:22px 20px 18px}
+.dentro{max-width:1280px;margin:0 auto}
+h1{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(24px,4vw,38px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:#d5daf3;max-width:65ch}
+.conti{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.conti b{color:var(--giallo);font-family:var(--display);font-size:20px;margin-right:5px}
+.barra{position:sticky;top:0;z-index:5;background:var(--blu-scuro);padding:10px 20px}
+.barra .dentro{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 14px var(--testo);border-radius:999px;border:1.5px solid transparent;padding:8px 14px;cursor:pointer}
+button:focus-visible,.copertina:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+.filtro{background:transparent;color:#fff;border-color:#5d6bb5}
+.filtro[aria-pressed="true"]{background:#fff;color:var(--blu-scuro);border-color:#fff}
+.fila{background:var(--giallo);color:#1a1a1a;margin-left:auto}
+.copia{background:transparent;color:#fff;border-color:var(--giallo)}
+main{padding:8px 20px 60px}
+section{margin-top:30px}
+h2{font-family:var(--display);font-stretch:108%;font-weight:800;font-size:22px;margin:0;color:var(--blu-scuro)}
+.chi{color:var(--tenue);margin:2px 0 12px;font-size:14px}
+.chi .manca{color:var(--no);font-weight:600}
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;align-items:start}
+.card{background:var(--bianco);border:1px solid var(--riga);border-radius:12px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.card.larga{grid-column:span 2}
+.card.attiva{border-color:var(--blu);box-shadow:0 0 0 3px rgba(41,59,142,.25)}
+.card.scartato{opacity:.5}
+.card.tenuto{border-color:var(--si);box-shadow:0 0 0 2px var(--si)}
+.quadro{position:relative;background:#000;aspect-ratio:9/16}
+.larga .quadro{aspect-ratio:16/9}
+.quadro video,.quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.copertina{position:absolute;inset:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer}
+.copertina::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+  background:rgba(247,184,7,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6v12l10-6z' fill='%231a1a1a'/%3E%3C/svg%3E") center/30px no-repeat}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums;pointer-events:none}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.titolo{font-weight:700;font-size:14px;line-height:1.25}
+.riga{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.tag{border-radius:6px;padding:2px 7px;font-weight:700;background:#e6e9f7;color:var(--blu-scuro)}
+.tag.lunga{background:#fff1c9;color:#6b4e00}
+.nota{font-size:12px;color:var(--tenue)}
+.scelta{display:flex;gap:6px}
+.scelta button{flex:1;padding:6px 4px;font-size:13px;background:#fff;border-color:var(--riga);color:var(--inchiostro)}
+.scelta .tengo[aria-pressed="true"]{background:var(--si);border-color:var(--si);color:#fff}
+.scelta .scarto[aria-pressed="true"]{background:var(--no);border-color:var(--no);color:#fff}
+.file{font-size:11px;color:var(--tenue);word-break:break-all}
+#avviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--inchiostro);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;display:none;z-index:9;max-width:90vw}
+#testo-scelta{display:none;width:100%;max-width:1280px;margin:16px auto 0;min-height:160px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--riga);border-radius:8px}
+@media (max-width:520px){
+  .griglia{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  main,header{padding-left:16px;padding-right:16px}
+  .fila{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header><div class="dentro">
+  <h1>Tappa 62 al Gambrinus, tutti i video</h1>
+  <p>Patrimoni di Napoli, tra caffè espresso ed arte presepiale. Girato il 23 dicembre 2026. Bozze in lavorazione.</p>
+  <div class="conti" id="conti"></div>
+</div></header>
+<div class="barra"><div class="dentro">
+  <button class="filtro" data-f="tutti" aria-pressed="true">Tutti</button>
+  <button class="filtro" data-f="short" aria-pressed="false">Solo short</button>
+  <button class="filtro" data-f="lunga" aria-pressed="false">Solo lunghe</button>
+  <button class="copia" id="copia">Copia la mia scelta</button>
+  <button class="fila" id="fila">▶ Guarda tutti di fila</button>
+</div></div>
+<main><div class="dentro" id="lista"></div>
+<textarea id="testo-scelta" readonly aria-label="La mia scelta"></textarea></main>
+<div id="avviso" role="status"></div>
+<script>
+// f = nome file senza "tappa62-" e ".mp4"; t = short|lunga; o = orizzontale; d = secondi
+const LEGGERE = new Set(["amici-presepio-lunga","artigianato-lunga","della-corte-lunga","pecoraro-scanio-unesco-menu-lunga","rispoli-lunga","rosati-lunga","storia-caffe-lunga"]);
+const GRUPPI = [
+ {nome:"Alfonso Pecoraro Scanio", chi:"Promotore di EcoDigital.", video:[
+  {f:"hd-paraguay",t:"short",d:19,titolo:"Paraguay"},
+  {f:"hd-lunga-paraguay",t:"lunga",d:25,titolo:"Paraguay, più lunga"},
+  {f:"hd-pizza",t:"short",d:19,titolo:"Pizza"},
+  {f:"hd-lunga-pizza",t:"lunga",d:26,titolo:"Pizza, più lunga"},
+  {f:"hd-caffe",t:"short",d:15,titolo:"Caffè"},
+  {f:"hd-lunga-caffe",t:"lunga",d:30,titolo:"Caffè, più lunga"},
+  {f:"pecoraro-scanio-opera-lirica-short",t:"short",d:21,titolo:"Opera lirica"},
+  {f:"pecoraro-scanio-unesco-menu-short",t:"short",d:24,titolo:"UNESCO nel menu"},
+  {f:"pecoraro-scanio-unesco-menu-lunga",t:"lunga",d:55,titolo:"UNESCO nel menu, lunga"},
+  {f:"pecoraro-scanio-due-miliardi-short",t:"short",d:15,titolo:"Due miliardi"},
+  {f:"pecoraro-scanio-due-miliardi-lunga",t:"lunga",d:27,titolo:"Due miliardi, lunga"}]},
+ {nome:"Massimiliano Rosati", chi:"Titolare del Gran Caffè Gambrinus.", video:[
+  {f:"rosati-short",t:"short",d:21,titolo:"Rosati"},
+  {f:"rosati-short-2",t:"short",d:21,titolo:"Rosati, seconda"},
+  {f:"rosati-lunga",t:"lunga",o:1,d:128,titolo:"Rosati, lunga"}]},
+ {nome:"Gennaro Rispoli", chi:"Consigliere comunale di Napoli, presidente dell'Osservatorio UNESCO.", video:[
+  {f:"rispoli-short",t:"short",d:19,titolo:"Rispoli"},
+  {f:"rispoli-short-2",t:"short",d:26,titolo:"Rispoli, seconda"},
+  {f:"rispoli-lunga",t:"lunga",o:1,d:102,titolo:"Rispoli, lunga"}]},
+ {nome:"Valentina Della Corte", chi:"Coordina l'Osservatorio turistico urbano del Comune di Napoli.", video:[
+  {f:"della-corte-short",t:"short",d:25,titolo:"Della Corte"},
+  {f:"della-corte-short-2",t:"short",d:21,titolo:"Della Corte, seconda"},
+  {f:"della-corte-lunga",t:"lunga",o:1,d:116,titolo:"Della Corte, lunga"}]},
+ {nome:"Storia del caffè", chi:"", video:[
+  {f:"storia-caffe-short",t:"short",d:26,titolo:"La bevanda del diavolo"},
+  {f:"storia-caffe-short-2",t:"short",d:19,titolo:"1614"},
+  {f:"storia-caffe-lunga",t:"lunga",d:69,titolo:"Storia del caffè, lunga"}]},
+ {nome:"Amici del Presepio", chi:"", video:[
+  {f:"amici-presepio-short",t:"short",d:20,titolo:"Amici del Presepio"},
+  {f:"amici-presepio-short-2",t:"short",d:21,titolo:"Amici del Presepio, seconda"},
+  {f:"amici-presepio-lunga",t:"lunga",o:1,d:96,titolo:"Amici del Presepio, lunga"}]},
+ {nome:"Presepe vivente", chi:"", video:[
+  {f:"presepe-vivente-short",t:"short",d:30,titolo:"Presepe vivente"},
+  {f:"presepe-vivente-lunga",t:"lunga",o:1,d:46,titolo:"Presepe vivente, lunga"}]},
+ {nome:"Pizzaioli e artigianato", chi:"", video:[
+  {f:"pizzaiolo-artigiano-short",t:"short",d:28,titolo:"Pizzaiolo artigiano"},
+  {f:"artigianato-short",t:"short",d:21,titolo:"Artigianato"},
+  {f:"artigianato-lunga",t:"lunga",d:72,titolo:"Artigianato, lunga"}]},
+ {nome:"«Nessuno ci credeva»", chi:"", video:[
+  {f:"nessuno-ci-credeva-short",t:"short",d:16,titolo:"Nessuno ci credeva"},
+  {f:"nessuno-ci-credeva-lunga",t:"lunga",d:20,titolo:"Nessuno ci credeva, lunga"}]}
+];
+const CHIAVE="tappa62-scelta";
+let scelta={}; try{scelta=JSON.parse(localStorage.getItem(CHIAVE)||"{}")}catch(e){}
+const salva=()=>{try{localStorage.setItem(CHIAVE,JSON.stringify(scelta))}catch(e){}};
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+// anteprima/ = copie a 720p per la pagina; i file a qualità piena stanno accanto, stesso nome
+const src=f=>"anteprima/tappa62-"+f+".mp4";
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e};
+const lista=document.getElementById("lista"), carte=[];
+let diFila=false;
+
+function avvia(c,auto){
+  carte.forEach(x=>{if(x!==c){x.video&&x.video.pause();x.classList.remove("attiva")}});
+  if(!c.video){
+    const v=document.createElement("video");
+    v.src=src(c.dati.f);v.controls=true;v.playsInline=true;v.poster="poster/tappa62-"+c.dati.f+".jpg";v.preload="auto";
+    v.addEventListener("ended",()=>{if(!diFila)return;const vis=carte.filter(x=>!x.hidden),i=vis.indexOf(c);
+      if(vis[i+1])avvia(vis[i+1],true);else{diFila=false;bottoneFila()}});
+    c.quadro.replaceChildren(v);c.video=v;
+  }
+  c.classList.add("attiva");
+  if(auto)c.scrollIntoView({behavior:"smooth",block:"center"});
+  c.video.play().catch(()=>{});
+}
+function segna(c){
+  const s=scelta[c.dati.f];
+  c.classList.toggle("tenuto",s==="tengo");c.classList.toggle("scartato",s==="scarto");
+  c.bt.setAttribute("aria-pressed",s==="tengo");c.bs.setAttribute("aria-pressed",s==="scarto");
+}
+for(const g of GRUPPI){
+  const sez=el("section");sez.append(el("h2","",g.nome));
+  const chi=el("p","chi");if(g.manca)chi.append(el("span","manca",g.manca+" "));chi.append(g.chi||"");sez.append(chi);
+  const gr=el("div","griglia");
+  for(const d of g.video){
+    const c=el("article","card"+(d.o?" larga":""));c.dati=d;c.dataset.t=d.t;
+    const q=el("div","quadro");c.quadro=q;
+    const img=el("img");img.src="poster/tappa62-"+d.f+".jpg";img.alt="";img.loading="lazy";
+    const b=el("button","copertina");b.setAttribute("aria-label","Riproduci "+d.titolo);b.onclick=()=>{diFila=false;bottoneFila();avvia(c)};
+    q.append(img,b,el("span","dur",mmss(d.d)));
+    const info=el("div","info");info.append(el("div","titolo",d.titolo));
+    const r=el("div","riga");r.append(el("span","tag "+d.t,d.t==="short"?"Short":"Lunga"));
+    info.append(r);
+    if(d.nota)info.append(el("div","nota",d.nota));
+    const s=el("div","scelta");c.bt=el("button","tengo","Tengo");c.bs=el("button","scarto","Scarto");
+    c.bt.onclick=()=>{scelta[d.f]=scelta[d.f]==="tengo"?undefined:"tengo";salva();segna(c);conti()};
+    c.bs.onclick=()=>{scelta[d.f]=scelta[d.f]==="scarto"?undefined:"scarto";salva();segna(c);conti()};
+    s.append(c.bt,c.bs);info.append(s,el("div","file","tappa62-"+d.f+".mp4"));
+    c.append(q,info);gr.append(c);carte.push(c);segna(c);
+  }
+  sez.append(gr);lista.append(sez);
+}
+function conti(){
+  const n=carte.length,sh=carte.filter(c=>c.dati.t==="short").length,
+    te=carte.filter(c=>scelta[c.dati.f]==="tengo").length,sc=carte.filter(c=>scelta[c.dati.f]==="scarto").length;
+  const k=document.getElementById("conti");k.replaceChildren();
+  for(const [a,b] of [[n,"video"],[sh,"short"],[n-sh,"lunghe"],[te,"tenuti"],[sc,"scartati"],[n-te-sc,"da decidere"]]){
+    const s=el("span");s.append(el("b","",a),b);k.append(s)}
+}
+conti();
+function bottoneFila(){document.getElementById("fila").textContent=diFila?"■ Ferma la fila":"▶ Guarda tutti di fila"}
+document.getElementById("fila").onclick=()=>{
+  if(diFila){diFila=false;carte.forEach(c=>c.video&&c.video.pause());bottoneFila();return}
+  diFila=true;bottoneFila();
+  const vis=carte.filter(c=>!c.hidden),att=vis.find(c=>c.classList.contains("attiva"));
+  avvia(att||vis[0],true);
+};
+document.querySelectorAll(".filtro").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".filtro").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  carte.forEach(c=>{c.hidden=b.dataset.f!=="tutti"&&c.dataset.t!==b.dataset.f;if(c.hidden&&c.video)c.video.pause()});
+  document.querySelectorAll("section").forEach(s=>s.hidden=!s.querySelector(".card:not([hidden])"));
+});
+function avviso(t){const a=document.getElementById("avviso");a.textContent=t;a.style.display="block";setTimeout(()=>a.style.display="none",2600)}
+document.getElementById("copia").onclick=()=>{
+  const riga=s=>carte.filter(c=>(scelta[c.dati.f]||"")===s).map(c=>"- tappa62-"+c.dati.f).join("\n")||"- nessuno";
+  const t="TENGO\n"+riga("tengo")+"\n\nSCARTO\n"+riga("scarto")+"\n\nDA DECIDERE\n"+riga("");
+  const ta=document.getElementById("testo-scelta");ta.value=t;ta.style.display="block";
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>avviso("Scelta copiata: incollala in chat"))
+   .catch(()=>{ta.scrollIntoView({behavior:"smooth"});ta.select();avviso("Copia il testo qui sotto e incollalo in chat")});
+};
+</script>
+</body>
+</html>
